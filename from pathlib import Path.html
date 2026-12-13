@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090806">
+<title>MoonStone Family | المجتمع الرسمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080807;--panel:rgba(20,17,12,.88);--panel2:#17130d;--gold:#d7b56d;--gold2:#f3dfad;--muted:#b9ad98;--line:rgba(215,181,109,.27);--glow:rgba(215,181,109,.13);--white:#f7f2e8}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Cairo',Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+#background{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:brightness(.22) saturate(.75)}
+.overlay{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,4,.66),rgba(8,7,5,.88) 55%,#080807 100%)}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,rgba(190,145,67,.12),transparent 48%),radial-gradient(ellipse at 5% 65%,rgba(190,145,67,.06),transparent 35%)}
+header{position:sticky;top:0;z-index:100;background:rgba(8,7,6,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1440px;margin:auto;padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold2);font-family:Georgia,serif;font-weight:bold;letter-spacing:.7px;white-space:nowrap}
+.brand img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(215,181,109,.25))}
+.brand span small{display:block;font:10px 'Cairo',sans-serif;letter-spacing:3px;color:var(--muted);text-align:center}
+nav{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+nav button{font:600 13px 'Cairo',sans-serif;color:#e8dfce;background:transparent;border:1px solid transparent;padding:9px 12px;border-radius:9px;cursor:pointer;transition:.25s}
+nav button:hover,nav button.active{color:var(--gold2);border-color:var(--line);background:linear-gradient(135deg,rgba(215,181,109,.13),rgba(215,181,109,.035))}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--line);color:var(--gold2);border-radius:9px;padding:8px 12px;font-size:20px}
+main{width:min(1180px,92%);margin:34px auto 0;min-height:65vh}
+.page{display:none;animation:rise .45s ease}
+.page.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.panel{background:linear-gradient(145deg,rgba(24,20,14,.94),rgba(13,12,10,.91));border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025);backdrop-filter:blur(12px)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:65px 22px 52px;margin-bottom:22px}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(215,181,109,.1);top:-270px;left:calc(50% - 210px);box-shadow:0 0 0 35px rgba(215,181,109,.025),0 0 0 75px rgba(215,181,109,.018)}
+.hero-logo{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 26px rgba(215,181,109,.38));position:relative}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:700;margin:13px 0}
+h1,h2,h3,p{margin-top:0}
+.hero h1{font-size:clamp(27px,4vw,48px);line-height:1.55;color:var(--gold2);margin:8px auto 10px;text-shadow:0 0 24px rgba(215,181,109,.2)}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto 22px;line-height:2}
+.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--gold);border-radius:10px;padding:10px 19px;color:var(--gold2);background:rgba(215,181,109,.07);font:700 13px 'Cairo',sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--gold);color:#17120a;transform:translateY(-2px);box-shadow:0 8px 22px rgba(215,181,109,.16)}
+.btn.primary{background:linear-gradient(135deg,#e8cc8d,#b68a43);color:#171109;border:0}
+.btn.small{padding:7px 12px;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:32px 2px 16px}
+.section-head h2,.panel h2{color:var(--gold2);font-size:23px;margin-bottom:4px}
+.section-head p{color:var(--muted);font-size:13px;margin:0}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.feature{position:relative;overflow:hidden;min-height:190px}
+.feature:after{content:"";position:absolute;inset:auto -35px -70px auto;width:150px;height:150px;border-radius:50%;background:var(--glow);filter:blur(5px)}
+.feature-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:13px;color:var(--gold2);font-size:22px;background:rgba(215,181,109,.08);margin-bottom:16px}
+.feature h3,.card h3{color:var(--gold2);font-size:17px;margin-bottom:7px}
+.feature p,.card p{color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
+.stat{text-align:center;padding:17px 10px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.stat strong{display:block;color:var(--gold2);font:700 25px Georgia,serif}
+.stat span{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(150deg,rgba(26,22,15,.94),rgba(13,12,10,.95));border:1px solid var(--line);border-radius:15px;padding:19px;transition:.25s;min-width:0}
+.card:hover{transform:translateY(-5px);border-color:rgba(215,181,109,.6);box-shadow:0 14px 32px rgba(0,0,0,.25)}
+.admin-card{text-align:center}
+.admin-mark{width:92px;height:92px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(215,181,109,.5);background:radial-gradient(circle,rgba(215,181,109,.18),rgba(215,181,109,.025));overflow:hidden}
+.admin-mark img{width:72%;height:72%;object-fit:contain}
+.role{display:inline-block;color:var(--gold);font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;margin-bottom:10px}
+.event-card{padding:0;overflow:hidden}
+.event-art{height:145px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(215,181,109,.24),transparent 42%),linear-gradient(135deg,#292014,#100e0a);font-size:48px;color:var(--gold2);border-bottom:1px solid var(--line)}
+.event-body{padding:18px}
+.event-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--gold);font-size:11px;margin-bottom:10px}
+.status{border:1px solid rgba(115,180,126,.4);color:#9dd6a5;background:rgba(70,140,80,.1);padding:2px 9px;border-radius:20px}
+.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.social-link{display:block;text-align:center;text-decoration:none;padding:24px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);color:var(--gold2);transition:.25s}
+.social-link:hover{transform:translateY(-4px);background:rgba(215,181,109,.09)}
+.social-link b{display:block;font-size:27px;margin-bottom:8px}
+.social-link span{font-size:13px}
+.live-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{color:var(--gold2);font-size:12px}
+.field input,.field textarea{width:100%;background:#0b0a08;border:1px solid var(--line);border-radius:9px;color:white;padding:11px 12px;font:13px 'Cairo',sans-serif;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.live-card{display:flex;gap:14px;align-items:center}
+.live-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:#17130d}
+.live-info{min-width:0;flex:1}
+.live-info h3{margin-bottom:3px}
+.live-info p{margin-bottom:8px;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:13px}
+.note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:12px}
+footer{margin-top:55px;padding:28px 15px;text-align:center;border-top:1px solid var(--line);color:#9d9079;font-size:12px}
+footer strong{color:var(--gold2)}
+@media(max-width:900px){.header-inner{flex-wrap:wrap}.menu-toggle{display:block}nav{display:none;width:100%;padding:8px 0 4px}nav.open{display:flex}nav button{flex:1 1 30%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{width:92%;margin-top:18px}.header-inner{padding:8px 4%}.brand img{width:43px;height:43px}.hero{padding:42px 15px}.hero-logo{width:120px;height:120px}.panel{padding:18px}.grid,.social-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat strong{font-size:20px}.live-form{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}}
+
+/* Social media: premium responsive cards */
+.social-intro {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 34px 22px;
+}
+.social-intro::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(215,181,109,.12);
+    left: -110px;
+    bottom: -190px;
+    box-shadow: 0 0 0 28px rgba(215,181,109,.025), 0 0 0 58px rgba(215,181,109,.018);
+    pointer-events: none;
+}
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+.social-link {
+    --social-accent: #d7b56d;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 126px;
+    padding: 22px;
+    overflow: hidden;
+    text-align: right;
+    text-decoration: none;
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: linear-gradient(120deg, rgba(215,181,109,.09), rgba(255,255,255,.018) 55%, rgba(0,0,0,.12));
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.social-link::before {
+    content: "";
+    position: absolute;
+    inset: auto -35px -75px auto;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: var(--social-accent);
+    opacity: .07;
+    filter: blur(3px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+.social-link:hover {
+    transform: translateY(-5px);
+    border-color: var(--social-accent);
+    box-shadow: 0 16px 38px rgba(0,0,0,.28), 0 0 24px color-mix(in srgb, var(--social-accent) 13%, transparent);
+}
+.social-link:hover::before { opacity: .15; transform: scale(1.15); }
+.social-icon {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    color: var(--social-accent);
+    background: color-mix(in srgb, var(--social-accent) 12%, #100e0a);
+    border: 1px solid color-mix(in srgb, var(--social-accent) 40%, transparent);
+    font: 800 27px Georgia, serif;
+}
+.social-copy { position: relative; z-index: 1; min-width: 0; flex: 1; }
+.social-copy strong { display:block; color:var(--gold2); font-size:17px; margin-bottom:3px; }
+.social-copy small { display:block; color:var(--muted); font-size:12px; line-height:1.8; }
+.social-arrow { position:relative; z-index:1; color:var(--social-accent); font-size:20px; }
+.social-link.tiktok { --social-accent:#f1d4e8; }
+.social-link.youtube { --social-accent:#ff7777; }
+.social-link.discord { --social-accent:#9caeff; }
+.social-link.store { --social-accent:#e7c982; }
+.social-link.disabled { opacity:.72; cursor:not-allowed; }
+.social-link.disabled:hover { transform:none; box-shadow:none; }
+.social-footnote { text-align:center; margin-top:16px; }
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    place-items: center;
+    padding: 18px;
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(9px);
+}
+.profile-modal.open { display:grid; }
+.profile-dialog {
+    position:relative;
+    width:min(620px,100%);
+    max-height:90vh;
+    overflow:auto;
+    text-align:center;
+    padding:34px 25px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:linear-gradient(145deg,#211a10,#0d0c0a);
+    box-shadow:0 25px 80px #000b;
+}
+.profile-dialog img { width:112px; height:112px; object-fit:contain; filter:drop-shadow(0 0 18px rgba(215,181,109,.3)); }
+.profile-dialog h2 { color:var(--gold2); margin:12px 0 5px; }
+.profile-dialog p { color:var(--muted); line-height:2; }
+.profile-detail { text-align:right; border-top:1px solid var(--line); margin-top:20px; padding-top:18px; }
+.profile-close {
+    position:absolute; top:12px; left:12px; width:36px; height:36px;
+    border:1px solid var(--line); border-radius:10px; background:#ffffff08;
+    color:var(--gold2); font-size:20px; cursor:pointer;
+}
+.rules-list { display:grid; gap:12px; margin-top:18px; }
+.rule-item {
+    display:flex; gap:14px; align-items:flex-start; padding:16px;
+    border:1px solid var(--line); border-radius:13px; background:rgba(255,255,255,.025);
+}
+.rule-number {
+    flex:0 0 34px; height:34px; display:grid; place-items:center;
+    border-radius:10px; color:#171109; font-weight:800;
+    background:linear-gradient(135deg,#e8cc8d,#b68a43);
+}
+.rule-item p { margin:2px 0 0; color:#ded4c2; line-height:1.9; }
+@media(max-width:600px) {
+    .social-grid { grid-template-columns:1fr; }
+    .social-link { min-height:108px; padding:17px; }
+    .profile-dialog { padding:30px 18px; }
+}
+#store .store-page{max-width:1000px;margin:0 auto 28px}
+#store .store-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:245px;padding:36px 42px;border:1px solid rgba(215,181,109,.34);border-radius:20px;background:radial-gradient(ellipse at 82% 45%,rgba(215,181,109,.17),transparent 34%),linear-gradient(115deg,rgba(25,21,14,.98),rgba(10,10,8,.97) 68%);box-shadow:0 20px 55px #0005}
+#store .store-cover:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;border:1px solid rgba(215,181,109,.12);border-radius:50%;right:20%;top:-220px;box-shadow:0 0 0 28px rgba(215,181,109,.025),0 0 0 58px rgba(215,181,109,.018)}
+#store .store-cover-content{position:relative;z-index:1}
+#store .store-eyebrow,#store .store-section-title small{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2.5px}
+#store .store-cover h2{font-size:clamp(27px,4vw,39px);color:var(--gold2);margin:8px 0 3px}
+#store .store-cover p{color:var(--muted);font-size:13px;margin:0 0 20px}
+#store .store-main-btn{display:inline-flex;align-items:center;gap:18px;padding:10px 20px;border-radius:9px;background:linear-gradient(135deg,#e8cc8d,#b68a43);color:#171109;text-decoration:none;font-size:13px;font-weight:900;box-shadow:0 8px 22px #b68a4326;transition:.2s}
+#store .store-main-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#store .store-main-btn span{font-size:17px}
+#store .store-cover-emblem{width:132px;height:132px;flex:0 0 132px;display:grid;place-items:center;border:1px solid rgba(215,181,109,.35);border-radius:28px;background:rgba(215,181,109,.055);box-shadow:0 0 45px rgba(215,181,109,.09)}
+#store .store-cover-emblem img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 0 15px rgba(215,181,109,.22))}
+#store .store-content-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:15px;margin-top:16px}
+#store .store-section-card{padding:21px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(24,20,14,.95),rgba(13,12,10,.96));min-width:0}
+#store .store-card-heading{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+#store .store-heading-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;color:var(--gold2);background:rgba(215,181,109,.08);font-size:19px}
+#store .store-card-heading small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px}
+#store .store-card-heading h3{color:var(--gold2);font-size:17px;margin:1px 0 0}
+#store .store-manager-profile{display:flex;align-items:center;gap:14px}
+#store .store-manager-avatar{width:70px;height:70px;flex:0 0 70px;display:grid;place-items:center;border-radius:16px;border:1px solid var(--line);background:rgba(215,181,109,.07)}
+#store .store-manager-avatar img{width:82%;height:82%;object-fit:contain}
+#store .store-manager-tag{display:inline-block;color:var(--gold);font-size:10px;margin-bottom:3px}
+#store .store-manager-details h4{color:var(--gold2);font-size:16px;margin:0 0 3px}
+#store .store-manager-details p,#store .store-help-card>p{color:var(--muted);font-size:11px;line-height:1.9;margin:0}
+#store .store-manager-rank{display:flex;justify-content:space-between;gap:12px;margin-top:17px;padding-top:13px;border-top:1px solid rgba(215,181,109,.15);font-size:11px}
+#store .store-manager-rank span{color:var(--muted)}
+#store .store-manager-rank strong{color:var(--gold2);font-weight:700}
+#store .store-help-card{display:flex;flex-direction:column;align-items:flex-start}
+#store .store-help-card .btn{margin-top:auto;padding-top:7px}
+#store .store-help-card>p{margin:0 0 18px}
+#store .store-rules-section{margin-top:29px}
+#store .store-section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 2px 13px}
+#store .store-section-title h3{color:var(--gold2);font-size:22px;margin:3px 0}
+#store .store-section-title p{color:var(--muted);font-size:11px;margin:0}
+#store .store-rules-mark{color:rgba(243,223,173,.55);font:12px Georgia,serif;letter-spacing:2px;padding-bottom:5px}
+#store .store-rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#store .store-rule-card{display:flex;align-items:flex-start;gap:13px;min-height:94px;padding:15px;border:1px solid rgba(215,181,109,.2);border-radius:13px;background:rgba(19,17,13,.88);transition:border-color .2s,transform .2s}
+#store .store-rule-card:hover{border-color:rgba(215,181,109,.55);transform:translateY(-2px)}
+#store .store-rule-card>span{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#e8cc8d,#b68a43);color:#171109;font:800 11px Georgia,serif}
+#store .store-rule-card h4{color:var(--gold2);font-size:12px;margin:0 0 4px}
+#store .store-rule-card p{color:var(--muted);font-size:11px;line-height:1.8;margin:0}
+#store .store-bottom-note{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 15px;border:1px solid rgba(215,181,109,.14);border-radius:11px;background:rgba(215,181,109,.035)}
+#store .store-bottom-note span{color:var(--gold);font-size:16px}
+#store .store-bottom-note p{color:var(--muted);font-size:10px;line-height:1.8;margin:0}
+@media(max-width:700px){#store .store-cover{min-height:0;padding:27px 22px}#store .store-cover-emblem{width:85px;height:85px;flex-basis:85px;border-radius:20px}#store .store-content-grid{grid-template-columns:1fr}#store .store-rules-grid{grid-template-columns:1fr}#store .store-rule-card{min-height:0}}
+@media(max-width:430px){#store .store-cover{align-items:flex-start}#store .store-cover-emblem{width:62px;height:62px;flex-basis:62px;border-radius:15px}#store .store-cover h2{font-size:25px}#store .store-cover p{font-size:11px}}
+
+</style>
+</head>
+<body>
+<video id="background" autoplay muted loop playsinline>
+  <source src="background pc.png" type="video/mp4">
+</video>
+<div class="overlay"></div><div class="ambient"></div>
+
+<header>
+ <div class="header-inner">
+  <a class="brand" href="#" onclick="showPage('home');return false">
+   <img src="512.png" alt="MoonStone Logo">
+   <span>MOONSTONE<small>FAMILY COMMUNITY</small></span>
+  </a>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="فتح القائمة">☰</button>
+  <nav id="mainNav">
+   <button class="active" data-page="home" onclick="showPage('home')">الرئيسية</button>
+   <button data-page="store" onclick="showPage('store')">المتجر</button>
+   <button data-page="events" onclick="showPage('events')">الفعاليات</button>
+   <button data-page="live" onclick="showPage('live')">البثوث</button>
+   <button data-page="admins" onclick="showPage('admins')">الإدارة</button>
+   <button data-page="programmers" onclick="showPage('programmers')">المبرمجين</button>
+   <button data-page="social" onclick="showPage('social')">السوشل ميديا</button>
+   <button data-page="rules" onclick="showPage('rules')">القوانين</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="panel hero">
+  <img class="hero-logo" src="512.png" alt="MoonStone Logo">
+  <div class="eyebrow">WELCOME TO THE FAMILY</div>
+  <h1>حـيـاكـم الله فـي عـالـم مـون سـتـون</h1>
+  <p>مجتمع يجمعنا بالشغف، الاحترام، وروح المنافسة. اصنع قصتك، شارك لحظاتك، وكن جزءاً من عائلة MoonStone.</p>
+  <div class="hero-actions">
+   <a class="btn primary" href="#" onclick="showPage('events');return false">اكتشف الفعاليات</a>
+   <a class="btn" href="#" onclick="showPage('social');return false">انضم إلى مجتمعنا</a>
+  </div>
+  <div class="eyebrow" style="margin-top:27px;letter-spacing:2px">IP : CONNECT RJAVZJ</div>
+  <div style="font:italic 23px Georgia,serif;color:var(--gold2)">MoonStone Family</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>MOON</strong><span>هوية واحدة</span></div>
+  <div class="stat"><strong>STONE</strong><span>عائلة واحدة</span></div>
+  <div class="stat"><strong>∞</strong><span>لحظات لا تنسى</span></div>
+ </div>
+ <div class="section-head"><div><div class="kicker">EXPLORE MOONSTONE</div><h2>اكتشف عالمنا</h2><p>كل ما تحتاجه في مكان واحد.</p></div></div>
+ <div class="grid">
+  <article class="card feature"><div class="feature-icon">♜</div><h3>الفعاليات والأحداث</h3><p>تحديات، قصص، ومغامرات جديدة داخل عالم الحياة الواقعية.</p><button class="btn small" onclick="showPage('events')">استكشف الفعاليات</button></article>
+  <article class="card feature"><div class="feature-icon">◉</div><h3>البثوث المباشرة</h3><p>تابع أعضاء العائلة أثناء مشاركتهم أجمل اللحظات.</p><button class="btn small" onclick="showPage('live')">شاهد البثوث</button></article>
+  <article class="card feature"><div class="feature-icon">♛</div><h3>طاقم الإدارة</h3><p>تعرف على الأشخاص الذين يعملون على تنظيم المجتمع.</p><button class="btn small" onclick="showPage('admins')">تعرف عليهم</button></article>
+  <article class="card feature"><div class="feature-icon">✧</div><h3>المتجر</h3><p>اكتشف المتجر الرسمي ومحتوياته.</p><button class="btn small" onclick="showPage('store')">زيارة المتجر</button></article>
+  <article class="card feature"><div class="feature-icon">◎</div><h3>منصاتنا</h3><p>ابقَ قريباً من أخبار MoonStone عبر منصات التواصل.</p><button class="btn small" onclick="showPage('social')">تابعنا</button></article>
+  <article class="card feature"><div class="feature-icon">⚖</div><h3>قوانين المجتمع</h3><p>اطلع على إرشاداتنا لتجربة ممتعة وعادلة للجميع.</p><button class="btn small" onclick="showPage('rules')">قراءة القوانين</button></article>
+ </div>
+</section>
+
+<section class="page" id="store">
+ <div class="store-page">
+  <div class="store-cover">
+   <div class="store-cover-content">
+    <span class="store-eyebrow">MOONSTONE • OFFICIAL STORE</span>
+    <h2>متجر MoonStone</h2>
+    <p>كل ما تحتاجه من خدمات ومزايا، في مكان واحد.</p>
+    <a class="store-main-btn" href="#" target="_blank" rel="noopener noreferrer">تصفح المتجر <span>↗</span></a>
+   </div>
+   <div class="store-cover-emblem"><img src="512.png" alt="شعار MoonStone"></div>
+  </div>
+
+  <div class="store-content-grid">
+   <div class="store-section-card store-manager-card">
+    <div class="store-card-heading"><span class="store-heading-icon">♛</span><div><small>STORE TEAM</small><h3>إدارة المتجر</h3></div></div>
+    <div class="store-manager-profile">
+     <div class="store-manager-avatar"><img src="512.png" alt="شعار مسؤول المتجر"></div>
+     <div class="store-manager-details"><span class="store-manager-tag">المسؤول الرسمي</span><h4>SALMAN</h4><p>مسؤول عن متابعة المتجر وتنظيم الطلبات واستقبال الاستفسارات.</p></div>
+    </div>
+    <div class="store-manager-rank"><span>الرتبة</span><strong>store manager</strong></div>
+   </div>
+
+   <div class="store-section-card store-help-card">
+    <div class="store-card-heading"><span class="store-heading-icon">✧</span><div><small>NEED HELP?</small><h3>تحتاج مساعدة؟</h3></div></div>
+    <p>للاستفسار عن طلب أو خدمة، تواصل مع مسؤول المتجر عبر قنوات MoonStone الرسمية.</p>
+    <button class="btn small" type="button" onclick="showPage('social')">قنوات التواصل <span>↗</span></button>
+   </div>
+  </div>
+
+  <div class="store-rules-section">
+   <div class="store-section-title"><div><small>PLEASE READ</small><h3>قوانين المتجر</h3><p>تنظيم عملية الشراء وحفظ حقوق الجميع.</p></div><span class="store-rules-mark">01 — 06</span></div>
+   <div class="store-rules-grid">
+    <article class="store-rule-card"><span>01</span><div><h4>التأكد من الطلب</h4><p>تأكد من اختيار المنتج أو الخدمة الصحيحة قبل إتمام عملية الشراء.</p></div></article>
+    <article class="store-rule-card"><span>02</span><div><h4>صحة المعلومات</h4><p>يجب إدخال معلومات صحيحة وواضحة عند تقديم الطلب.</p></div></article>
+    <article class="store-rule-card"><span>03</span><div><h4>إثبات الدفع</h4><p>احتفظ بإثبات الدفع وقدّمه للإدارة عند طلب التحقق من العملية.</p></div></article>
+    <article class="store-rule-card"><span>04</span><div><h4>التواصل الرسمي</h4><p>تتم متابعة الطلبات والاستفسارات من خلال قنوات MoonStone المعتمدة.</p></div></article>
+    <article class="store-rule-card"><span>05</span><div><h4>منع الاستغلال</h4><p>يمنع استغلال أخطاء المتجر أو محاولة الحصول على الخدمات بطرق غير نظامية.</p></div></article>
+    <article class="store-rule-card"><span>06</span><div><h4>قرارات الإدارة</h4><p>يحق للإدارة مراجعة الطلبات واتخاذ الإجراء المناسب عند وجود مخالفة.</p></div></article>
+   </div>
+  </div>
+  <div class="store-bottom-note"><span>ⓘ</span><p>يرجى قراءة القوانين قبل الشراء. سيتم تحديث هذه الصفحة عند إضافة خدمات أو تعليمات جديدة.</p></div>
+ </div>
+</section>
+
+<section class="page" id="events">
+ <div class="panel"><div class="kicker">COMMUNITY ACTIVITIES</div><h2>الفعاليات والأحداث</h2><p style="color:var(--muted);line-height:2;margin:0">عيش التجربة، اكتب قصتك، وكن جزءاً من أحداث MoonStone القادمة.</p></div>
+ <div class="grid" style="margin-top:15px">
+  <article class="card event-card"><div class="event-art">🤠</div><div class="event-body"><div class="event-meta"><span>RED DEAD RP</span><span class="status">فعالية مقترحة</span></div><h3>يوم في الغرب</h3><p>انطلق في رحلة استكشاف، قابل المسافرين، واكتشف أسرار البلدة في أجواء الغرب الأمريكي.</p></div></article>
+  <article class="card event-card"><div class="event-art">🚂</div><div class="event-body"><div class="event-meta"><span>RED DEAD RP</span><span class="status">فعالية مقترحة</span></div><h3>حماية القطار</h3><p>كوّن فريقك وشارك في مهمة حراسة القطار وتأمين وصول الشحنة إلى وجهتها.</p></div></article>
+  <article class="card event-card"><div class="event-art">⭐</div><div class="event-body"><div class="event-meta"><span>ROLEPLAY</span><span class="status">فعالية مقترحة</span></div><h3>ليلة الجوائز</h3><p>احتفلوا بأفضل المواقف والشخصيات والقصص التي صنعت ذكريات المجتمع.</p></div></article>
+  <article class="card event-card"><div class="event-art">🐎</div><div class="event-body"><div class="event-meta"><span>CHALLENGE</span><span class="status">فعالية مقترحة</span></div><h3>سباق الخيول</h3><p>اختبر مهارتك وسرعتك في سباق ودي عبر طرق الغرب وتضاريسه.</p></div></article>
+  <article class="card event-card"><div class="event-art">🔎</div><div class="event-body"><div class="event-meta"><span>MYSTERY</span><span class="status">فعالية مقترحة</span></div><h3>لغز البلدة</h3><p>اجمع الأدلة، اسأل الشهود، وحاول كشف حقيقة الحكاية قبل بقية المشاركين.</p></div></article>
+  <article class="card event-card"><div class="event-art">🏆</div><div class="event-body"><div class="event-meta"><span>COMMUNITY</span><span class="status">فعالية مقترحة</span></div><h3>تحدي المجموعة</h3><p>تحديات جماعية خفيفة تعزز التعاون والمرح بين أعضاء MoonStone.</p></div></article>
+ </div>
+ <p class="note">هذه أفكار تجريبية للفعاليات وليست مواعيد أو فعاليات مؤكدة. حدّثها حسب جدول السيرفر.</p>
+</section>
+
+<section class="page" id="live">
+ <div class="panel"><div class="kicker">LIVE NOW</div><h2>البثوث المباشرة</h2><p style="color:var(--muted);line-height:2;margin-bottom:0">أضف بث عضو من العائلة وسيظهر في القائمة مع صورته ورابط المشاهدة.</p></div>
+ <div class="panel" style="margin-top:15px">
+  <h3 style="color:var(--gold2);margin-bottom:5px">＋ إضافة بث جديد</h3>
+  <form id="liveForm" class="live-form">
+   <div class="field"><label for="streamer">اسم صاحب البث</label><input id="streamer" required maxlength="45" placeholder="مثال: MoonPlayer"></div>
+   <div class="field"><label for="streamUrl">رابط البث</label><input id="streamUrl" type="url" required placeholder="https://..."></div>
+   <div class="field full"><label for="avatarUrl">رابط صورة صاحب البث (اختياري)</label><input id="avatarUrl" type="url" placeholder="رابط صورة مباشرة تنتهي غالباً بـ png أو jpg أو webp"></div>
+   <div class="field full"><button class="btn primary" type="submit">إضافة البث إلى القائمة</button></div>
+  </form>
+  <p class="note">إذا لم تضف صورة شخصية، سيظهر شعار MoonStone. لا يمكن استخراج صورة الحساب تلقائياً من جميع منصات البث دون ربط API رسمي.</p>
+ </div>
+ <div class="section-head"><div><div class="kicker">STREAMERS</div><h2>قائمة البثوث</h2></div></div>
+ <div id="liveList" class="grid"></div>
+</section>
+
+<section class="page" id="admins">
+ <div class="panel"><div class="kicker">THE PEOPLE BEHIND THE COMMUNITY</div><h2>إدارة MoonStone</h2><p style="color:var(--muted);margin:0;line-height:2">تعرف على فريقنا. اضغط على أي إداري لعرض صفحته التعريفية.</p></div>
+ <div class="grid" style="margin-top:15px" id="adminGrid"></div>
+</section>
+
+<section class="page" id="programmers">
+ <div class="panel">
+  <div class="kicker">THE MINDS BEHIND THE SYSTEM</div>
+  <h2>المبرمجين MoonStone</h2>
+  <p style="color:var(--muted);margin:0;line-height:2">فريق التطوير التقني المسؤول عن بناء أنظمة السيرفر وتحسينها. يعمل المبرمجين على تقديم تجربة مستقرة ومتجددة، وتحويل الأفكار إلى خصائص وأنظمة تخدم المجتمع.</p>
+ </div>
+ <div class="grid" style="margin-top:15px" id="programmerGrid"></div>
+</section>
+
+<section class="page" id="social">
+  <div class="panel social-intro">
+    <div class="kicker">THE OFFICIAL CHANNELS</div>
+    <h2>كن قريباً من MoonStone</h2>
+    <p style="color:var(--muted);line-height:2;margin:0 auto;max-width:620px">
+      تابع حساباتنا الرسمية، وكن أول من يعرف آخر الأخبار والفعاليات والتحديثات.
+    </p>
+  </div>
+
+  <div class="social-grid">
+    <a class="social-link tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="حساب MoonStone على تيك توك">
+      <span class="social-icon">♪</span>
+      <span class="social-copy"><strong>تيك توك</strong><small>مقاطعنا وأجمل لحظات المجتمع</small></span>
+      <span class="social-arrow">↗</span>
+    </a>
+    <a class="social-link youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="قناة MoonStone على يوتيوب">
+      <span class="social-icon">▶</span>
+      <span class="social-copy"><strong>يوتيوب</strong><small>التغطيات والمقاطع الرسمية</small></span>
+      <span class="social-arrow">↗</span>
+    </a>
+    <a class="social-link discord" href="#" target="_blank" rel="noopener noreferrer" aria-label="سيرفر MoonStone على ديسكورد">
+      <span class="social-icon">◈</span>
+      <span class="social-copy"><strong>ديسكورد</strong><small>مكان تجمع العائلة والتواصل مع الأعضاء</small></span>
+      <span class="social-arrow">↗</span>
+    </a>
+    <a class="social-link store" href="#" target="_blank" rel="noopener noreferrer" aria-label="متجر MoonStone">
+      <span class="social-icon">✧</span>
+      <span class="social-copy"><strong>المتجر الرسمي</strong><small>الخدمات والمزايا الخاصة بالمجتمع</small></span>
+      <span class="social-arrow">↗</span>
+    </a>
+  </div>
+  <p class="note social-footnote">روابط الحسابات حالياً تجريبية. ضع روابطك الحقيقية بدلاً من علامة # قبل نشر الموقع.</p>
+</section>
+
+<section class="page" id="rules">
+  <div class="panel">
+    <div class="kicker">COMMUNITY GUIDELINES</div>
+    <h2>قوانين وتعليمات MoonStone</h2>
+    <p style="color:var(--muted);line-height:2;margin:0">يرجى الالتزام بالتعليمات للمحافظة على مجتمع منظم وتجربة ممتعة للجميع.</p>
+    <div class="rules-list">
+      <div class="rule-item"><span class="rule-number">1</span><p>احترام جميع الأعضاء والإدارة، ويمنع استخدام الألفاظ المسيئة أو الاستفزازية.</p></div>
+      <div class="rule-item"><span class="rule-number">2</span><p>يمنع استغلال الثغرات أو استخدام البرامج أو الطرق التي تمنح أفضلية غير عادلة.</p></div>
+      <div class="rule-item"><span class="rule-number">3</span><p>الالتزام بتعليمات الإدارة والتعاون معها عند معالجة البلاغات والمشكلات.</p></div>
+      <div class="rule-item"><span class="rule-number">4</span><p>يمنع نشر الروابط أو الإعلانات أو المحتوى المخالف دون إذن.</p></div>
+      <div class="rule-item"><span class="rule-number">5</span><p>يمنع انتحال الشخصية أو نشر معلومات الآخرين أو الإساءة إلى خصوصيتهم.</p></div>
+      <div class="rule-item"><span class="rule-number">6</span><p>تحتفظ الإدارة بحق اتخاذ الإجراء المناسب عند مخالفة القوانين.</p></div>
+    </div>
+    <p class="note">هذه صياغة أولية عامة؛ استبدلها بقوانين مجتمعك المعتمدة إذا كانت لديك نسخة رسمية.</p>
+    <button class="btn primary" onclick="showPage('home')">العودة للرئيسية</button>
+  </div>
+</section>
+</main>
+
+
+<div class="profile-modal" id="profileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileName" onclick="if(event.target===this)closeAdminProfile()">
+  <div class="profile-dialog">
+    <button class="profile-close" type="button" onclick="closeAdminProfile()" aria-label="إغلاق">×</button>
+    <img src="512.png" alt="MoonStone">
+    <div class="role" id="profileRole"></div>
+    <h2 id="profileName"></h2>
+    <p id="profileBio"></p>
+    <div class="profile-detail">
+      <strong style="color:var(--gold2)">المهام والمسؤوليات</strong>
+      <p id="profileTasks"></p>
+    </div>
+    <button class="btn primary" type="button" onclick="closeAdminProfile()">إغلاق الملف</button>
+  </div>
+</div>
+
+<footer>© <strong>MoonStone Family</strong> — جميع الحقوق محفوظة</footer>
+
+<script>
+const admins = [
+ {name:"AK",role:"owner",symbol:"♛",bio:"يقود رؤية MoonStone ويعمل على تطوير هوية المجتمع ووضع أهدافه العامة.",tasks:"الإشراف العام، اعتماد التوجهات، ومتابعة جودة تجربة الأعضاء."},
+ {name:"Abu Khuloud",role:"Co-owner",symbol:"✦",bio:"يساند المؤسس في إدارة المجتمع ومتابعة سير العمل بين الأقسام.",tasks:"تنسيق فرق العمل، متابعة الخطط، ودعم اتخاذ القرارات."},
+ {name:"SALMAN",role:"Founder",symbol:"★",bio:"ينظم عمل الطاقم الإداري ويتابع احتياجات المشرفين والأعضاء.",tasks:"توزيع المهام، متابعة الأداء، ورفع الملاحظات."},
+ {name:"Hamad",role:"Senior Management Official",symbol:"✧",bio:"يخطط للأنشطة ويهتم بتقديم تجارب ممتعة ومتجددة للمجتمع.",tasks:"إعداد الفعاليات، تنسيق المشاركين، وإعلان النتائج."},
+ {name:"Sultan",role:"Administrative Officer",symbol:"◆",bio:"يساعد في الحفاظ على بيئة محترمة ومنظمة داخل المجتمع.",tasks:"متابعة البلاغات، حل الخلافات، وتطبيق القوانين."},
+ {name:"Khaled ",role:"supervisor",symbol:"◇",bio:"حلقة وصل بين الأعضاء والإدارة ويهتم بالمقترحات والتواصل.",tasks:"استقبال الاقتراحات، نشر التحديثات، ومساعدة الأعضاء."}
+];
+function toggleMenu(){document.getElementById('mainNav').classList.toggle('open')}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);if(page)page.classList.add('active');
+ document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById('mainNav').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderAdmins(){
+ document.getElementById('adminGrid').innerHTML=admins.map((a,i)=>`
+ <article class="card admin-card">
+  <div class="admin-mark"><img src="512.png" alt="MoonStone"></div>
+  <span class="role">${a.role}</span><h3>${a.name}</h3>
+  <p>${a.bio}</p>
+  <button class="btn small" onclick="openAdmin(${i})">عرض الملف الشخصي</button>
+ </article>`).join('');
+}
+const programmers = [
+ {name:"SALMAN",role:"Lead Developer",symbol:"⌘",bio:"مسؤول عن قيادة أعمال التطوير التقني في MoonStone، والإشراف على بناء الأنظمة والخصائص التي تدعم تجربة اللعب والمجتمع.",tasks:"تطوير الأنظمة والموارد، الإشراف على التحديثات البرمجية، معالجة الأخطاء التقنية، ومراجعة جودة واستقرار الإضافات."},
+ {name:"AK",role:"Server Developer",symbol:"⌘",bio:"مسؤول عن المساهمة في تطوير موارد السيرفر وتحسينها، والعمل على تقديم تجربة استخدام أكثر سلاسة واستقراراً لأعضاء MoonStone.",tasks:"برمجة وتحديث الموارد، تحسين الأداء، إصلاح المشاكل، واختبار الخصائص الجديدة قبل إطلاقها."}
+];
+function renderProgrammers(){
+ const grid=document.getElementById('programmerGrid');
+ if(!grid)return;
+ grid.innerHTML=programmers.map((p,i)=>`
+ <article class="card admin-card">
+  <div class="admin-mark"><img src="512.png" alt="MoonStone"></div>
+  <span class="role">${p.role}</span><h3>${p.name}</h3>
+  <p>${p.bio}</p>
+  <button class="btn small" onclick="openProgrammer(${i})">عرض الملف الشخصي</button>
+ </article>`).join('');
+}
+function openProgrammer(i){
+ const programmer=programmers[i];
+ if(!programmer)return;
+ document.getElementById('profileName').textContent=programmer.name;
+ document.getElementById('profileRole').textContent=programmer.role;
+ document.getElementById('profileBio').textContent=programmer.bio;
+ document.getElementById('profileTasks').textContent=programmer.tasks;
+ document.getElementById('profileModal').classList.add('open');
+ document.getElementById('profileModal').setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+}
+
+function openAdmin(i) {
+  const admin = admins[i];
+  if (!admin) return;
+
+  document.getElementById('profileName').textContent = admin.name;
+  document.getElementById('profileRole').textContent = admin.role;
+  document.getElementById('profileBio').textContent = admin.bio;
+  document.getElementById('profileTasks').textContent = admin.tasks;
+  document.getElementById('profileModal').classList.add('open');
+  document.getElementById('profileModal').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdminProfile() {
+  const modal = document.getElementById('profileModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+const liveKey='moonstone_live_streams_v1';
+function getStreams(){try{return JSON.parse(localStorage.getItem(liveKey)||'[]')}catch(e){return []}}
+function renderStreams(){
+ const list=document.getElementById('liveList'),streams=getStreams();
+ if(!streams.length){list.innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد بثوث مضافة حالياً.<br>أضف أول بث من النموذج أعلاه.</div>';return}
+ list.innerHTML=streams.map((s,i)=>`<article class="card live-card"><img class="live-avatar" src="${escapeAttr(s.avatar||'512.png')}" onerror="this.onerror=null;this.src='512.png'" alt="صورة ${escapeAttr(s.name)}"><div class="live-info"><h3>${escapeHtml(s.name)}</h3><p>بث مباشر من أحد أفراد العائلة</p><a class="btn small" href="${escapeAttr(s.url)}" target="_blank" rel="noopener">مشاهدة البث ↗</a> <button class="btn small" onclick="removeStream(${i})">حذف</button></div></article>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHtml(s).replace(/`/g,'&#96;')}
+document.getElementById('liveForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('streamer').value.trim(),url=document.getElementById('streamUrl').value.trim(),avatar=document.getElementById('avatarUrl').value.trim();
+ try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error()}catch(err){alert('تأكد من كتابة رابط صحيح يبدأ بـ https://');return}
+ if(avatar){try{const p=new URL(avatar);if(!['http:','https:'].includes(p.protocol))throw new Error()}catch(err){alert('رابط الصورة غير صحيح.');return}}
+ const streams=getStreams();streams.unshift({name,url,avatar});localStorage.setItem(liveKey,JSON.stringify(streams));e.target.reset();renderStreams();
+});
+function removeStream(i){const streams=getStreams();streams.splice(i,1);localStorage.setItem(liveKey,JSON.stringify(streams));renderStreams()}
+renderAdmins();
+renderProgrammers();
+renderStreams();
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeAdminProfile();
+});
+
+// If the browser restores the page from its back-forward cache, keep the profile modal closed.
+window.addEventListener('pageshow', () => closeAdminProfile());
+</script>
+</body>
+</html>
